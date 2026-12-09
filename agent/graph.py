@@ -52,7 +52,7 @@ def detect_platform(text: str) -> str:
     }
 
     for key, value in platforms.items():
-        if key in text:
+        if re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", text):
             return value
     return ""
 
