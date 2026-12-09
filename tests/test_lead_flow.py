@@ -1,9 +1,16 @@
 import unittest
 from unittest.mock import patch
-from agent.graph import process_message, is_valid_email
+from agent.graph import process_message, is_valid_email, detect_platform
 
 
 class LeadFlowTests(unittest.TestCase):
+    def test_platform_aliases_do_not_match_inside_words(self):
+        for message in ("sign up", "invalid", "digital", "What is the refund policy?"):
+            self.assertEqual(detect_platform(message), "")
+        self.assertEqual(detect_platform("I use IG"), "Instagram")
+        self.assertEqual(detect_platform("YouTube"), "YouTube")
+        self.assertEqual(detect_platform("Tik Tok"), "TikTok")
+
     def test_email_validation(self):
         self.assertTrue(is_valid_email("alex@example.com"))
         for value in ("", "alex", "alex@", "alex@site", "a b@example.com"):
