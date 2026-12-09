@@ -79,3 +79,8 @@ Production considerations:
 ## Note
 `mock_lead_capture()` prints the required assignment output format:
 `Lead captured successfully: <name>, <email>, <platform>`
+
+
+## Technical walkthrough
+
+Read [Building a Stateful AI Agent That Knows When to Call a Tool](docs/guarded-tool-execution.md) for the LangGraph routing design, retrieval pipeline, mock lead capture, and production hardening considerations.
