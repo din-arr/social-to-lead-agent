@@ -1,5 +1,7 @@
 # AutoStream Social-to-Lead Agent
 
+[![CI](https://github.com/din-arr/social-to-lead-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/din-arr/social-to-lead-agent/actions/workflows/ci.yml)
+
 Conversational AI agent for the ServiceHive Inflx assignment.
 
 ## Deliverables Included
@@ -84,3 +86,13 @@ Production considerations:
 ## Technical walkthrough
 
 Read [Building a Stateful AI Agent That Knows When to Call a Tool](docs/guarded-tool-execution.md) for the LangGraph routing design, retrieval pipeline, mock lead capture, and production hardening considerations.
+
+## Automated tests
+
+Run the regression suite locally:
+
+```bash
+pip install -r requirements.txt && python -m unittest discover -s tests -v
+```
+
+The same suite runs on GitHub Actions for pushes to main and pull requests.
